@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eman Waseem - Web Developer CV</title>
+    
+    <!-- Google Fonts  -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* BODY - Animated gradient background */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            padding: 60px 20px;
+            min-height: 100vh;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* CONTAINER - Glassmorphism effect */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 
+                0 30px 90px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .container:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* GRID LAYOUT */
+        .cv-wrapper {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+        }
+        
+        /* SIDEBAR */
+        .sidebar {
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: white;
+            padding: 50px 35px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        /* PROFILE  */
+        .profile {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .profile-img-wrapper {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 25px;
+        }
+        
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+            font-weight: 800;
+            color: white;
+            box-shadow: 
+                0 20px 60px rgba(102, 126, 234, 0.4),
+                0 0 0 8px rgba(255, 255, 255, 0.1);
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .profile-img::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            z-index: -1;
+            animation: rotate 4s linear infinite;
+        }
+        
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+        
+        .profile h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+        
+        .profile .title {
+            font-size: 15px;
+            color: #94a3b8;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+        
+        .profile .title::before,
+        .profile .title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #667eea);
+        }
+        
+        .profile .title::before {
+            right: 100%;
+            margin-right: 10px;
+        }
+        
+        .profile .title::after {
+            left: 100%;
+            margin-left: 10px;
+            background: linear-gradient(90deg, #667eea, transparent);
+        }
+        
+        /* SECTION STYLING */
+        .section {
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #f093fb);
+            border-radius: 2px;
+        }
+        
+        /* ABOUT TEXT */
+        .about-text {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #cbd5e1;
+            text-align: justify;
+            font-weight: 300;
+        }
+        
+        /* CONTACT ITEMS - */
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .contact-item:hover {
+            background: rgba(102, 126, 234, 0.15);
+            transform: translateX(5px);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+        
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 18px;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .contact-text {
+            color: #e2e8f0;
+            font-size: 13px;
+            word-break: break-all;
+            font-weight: 400;
+        }
+        
+        /* SKILLS - */
+        .skills-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .skills-list li {
+            padding: 10px 18px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 20px;
+            color: #e2e8f0;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skills-list li::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .skills-list li:hover {
+            background: rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .skills-list li:hover::before {
+            left: 100%;
+        }
+        
+        /* MAIN CONTENT  */
+        .main-content {
+            padding: 60px 50px;
+            background: linear-gradient(135deg, #fafafa 0%, #ffffff 100%);
+        }
+        
+        /* MAIN SECTION */
+        .main-section {
+            margin-bottom: 50px;
+        }
+        
+        .main-section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #0f172a 0%, #667eea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 35px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .main-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #f093fb);
+            border-radius: 2px;
+        }
+        
+        /* TIMELINE */
+        .timeline-item {
+            position: relative;
+            padding: 30px;
+            margin-bottom: 25px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 
+                0 10px 40px rgba(0, 0, 0, 0.08),
+                0 0 0 1px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .timeline-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.15);
+            border-left-color: #667eea;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -14px;
+            top: 35px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-item:hover::before {
+            transform: scale(1.2);
+            box-shadow: 0 0 0 6px rgba(102, 126, 234, 0.3);
+        }
+        
+        .timeline-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .timeline-date {
+            display: inline-block;
+            font-size: 13px;
+            color: white;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .timeline-location {
+            font-size: 15px;
+            color: #64748b;
+            margin-bottom: 12px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        
+        .timeline-location::before {
+            content: '📍';
+            margin-right: 8px;
+        }
+        
+        .timeline-description {
+            font-size: 15px;
+            color: #475569;
+            line-height: 1.8;
+            font-weight: 400;
+        }
+        
+        /* LANGUAGE  */
+        .language-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .language-item {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .language-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .language-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+        
+        .language-item:hover::before {
+            left: 100%;
+        }
+        
+        /* DECORATIVE ELEMENTS */
+        .decorative-dot {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.15), transparent);
+            pointer-events: none;
+        }
+        
+        .dot-1 {
+            top: 10%;
+            right: 10%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .dot-2 {
+            bottom: 15%;
+            right: 5%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+        
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 968px) {
+            .cv-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                padding: 40px 30px;
+            }
+            
+            .main-content {
+                padding: 40px 30px;
+            }
+            
+            .profile-img-wrapper,
+            .profile-img {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .profile-img {
+                font-size: 48px;
+            }
+            
+            .main-section-title {
+                font-size: 28px;
+            }
+            
+            body {
+                padding: 30px 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                border-radius: 20px;
+            }
+            
+            .main-content {
+                padding: 30px 20px;
+            }
+            
+            .sidebar {
+                padding: 30px 20px;
+            }
+            
+            .timeline-item {
+                padding: 20px;
+            }
+            
+            .skills-list li {
+                font-size: 12px;
+                padding: 8px 14px;
+            }
+        }
+        
+        /* PRINT STYLES */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .sidebar::before,
+            .profile-img::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="cv-wrapper">
+            <!-- LEFT SIDEBAR -->
+            <aside class="sidebar">
+                <!-- Profile Section -->
+                <div class="profile">
+                    <div class="profile-img-wrapper">
+                        <div class="profile-img">EW</div>
+                    </div>
+                    <h1>EMAN WASEEM</h1>
+                    <p class="title">Web Developer</p>
+                </div>
+                
+                <!-- About Me Section -->
+                <div class="section">
+                    <h2 class="section-title">About Me</h2>
+                    <p class="about-text">
+                        I am a dedicated and passionate professional with expertise in web development, WordPress Administration, and digital media marketing. Proficient in building user-centric websites, enhancing user experience, and executing effective demo marketing engagement and growth.
+                    </p>
+                </div>
+                
+                <!-- Contact Section -->
+                <div class="section">
+                    <h2 class="section-title">Contact</h2>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-text">+92 3047009958</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-text">imanwaseem26@gmail.com</div>
+                    </div>
+                </div>
+                
+                <!-- Skills Section -->
+                <div class="section">
+                    <h2 class="section-title">Skills</h2>
+                    <ul class="skills-list">
+                        <li>Web Development</li>
+                        <li>HTML, CSS</li>
+                        <li>Bootstrap, JavaScript</li>
+                        <li>WordPress Development</li>
+                        <li>Digital Media Marketing</li>
+                        <li>WordPress Themes</li>
+                        <li>WordPress Plugins</li>
+                    </ul>
+                </div>
+            </aside>
+            
+            <!-- RIGHT MAIN CONTENT -->
+            <main class="main-content">
+                <div class="decorative-dot dot-1"></div>
+                <div class="decorative-dot dot-2"></div>
+                
+                <!-- Education Section -->
+                <section class="main-section">
+                    <h2 class="main-section-title">Education</h2>
+                    
+                    <div class="timeline-item">
+                        <h3 class="timeline-title">Bachelors Of Computer Science</h3>
+                        <span class="timeline-date">2021 - 2025</span>
+                        <p class="timeline-location">Riphah International University, Lahore</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <h3 class="timeline-title">Intermediate</h3>
+                        <span class="timeline-date">2019 - 2021</span>
+                        <p class="timeline-location">Punjab Group of Colleges, Lahore</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <h3 class="timeline-title">Matriculation</h3>
+                        <span class="timeline-date">2017 - 2019</span>
+                        <p class="timeline-location">London Academic Plan School</p>
+                    </div>
+                </section>
+                
+                <!-- Certification Section -->
+                <section class="main-section">
+                    <h2 class="main-section-title">Certification</h2>
+                    
+                    <div class="timeline-item">
+                        <h3 class="timeline-title">Web Development Course</h3>
+                        <span class="timeline-date">3-months comprehensive course</span>
+                        <p class="timeline-location">Arfa Kareem Tower, Lahore</p>
+                        <p class="timeline-description">
+                            Completed a comprehensive 3-months Web Development course at the Arfa Kareem Tower. Gained practical skills in HTML, CSS, Bootstrap, JavaScript, worked on hands-on projects, front-end technologies and built functional web pages. I have successfully completed this Web Development course and received a certificate of completion.
+                        </p>
+                    </div>
+                </section>
+                
+                <!-- Language Section -->
+                <section class="main-section">
+                    <h2 class="main-section-title">Languages</h2>
+                    <div class="language-container">
+                        <span class="language-item">English</span>
+                        <span class="language-item">Urdu</span>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
